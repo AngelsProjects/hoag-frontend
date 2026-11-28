@@ -1,6 +1,6 @@
 'use client'
 
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { useTreeState } from '@/context/TreeStateContext'
 import { useNodeChildren } from '@/hooks/useNodeChildren'
 import { TreeIcon } from './TreeIcon'
