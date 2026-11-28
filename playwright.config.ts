@@ -15,16 +15,18 @@ export default defineConfig({
     {
       // Mock NestJS must start first so Next.js SSR can reach it during dev startup
       command: 'node src/e2e/mock-nestjs.mjs',
-      url: 'http://localhost:3001/files',
+      url: 'http://localhost:4000/files',
       reuseExistingServer: !process.env.CI,
+      timeout: 15_000,
       env: {},
     },
     {
-      command: 'pnpm dev',
+      command: process.env.CI ? 'pnpm start' : 'pnpm dev',
       url: 'http://localhost:3000',
       reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
       env: {
-        NESTJS_API_URL: 'http://localhost:3001',
+        NESTJS_API_URL: 'http://localhost:4000',
       },
     },
   ],
